@@ -1,0 +1,26 @@
+﻿@{
+
+
+    ViewBag.Title = "Denuncia";
+
+    UserModel _model = new UserModel();
+    if (User.Identity.IsAuthenticated)
+    {
+        string userJson = User.Identity.Name;
+        _model = Newtonsoft.Json.JsonConvert.DeserializeObject<UserModel>(userJson);
+
+    }
+}
+<main>
+    
+    <div class="row">
+        <div class="col">
+            <br />
+            Dati: @_model.Cognome  @_model.Nome  @_model.CodiceFiscale @_model.DataNascita.ToShortDateString()
+            <br /> <br />
+            <p class="display-1">
+                qui puoi inserire la denuncia.....
+            </p>
+        </div>
+    </div>
+</main>

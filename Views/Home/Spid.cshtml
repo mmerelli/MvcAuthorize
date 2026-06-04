@@ -1,0 +1,84 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Simula accesso spid</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f5f5f5;
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 360px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 32px;
+            color: #333;
+        }
+        .spid-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+        .spid-btn {
+            width: 100%;
+            padding: 12px 16px;
+            background: #06c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .spid-btn:hover {
+                background: #0055aa;
+            }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>Accedi al servizio</h1>
+        @using (Html.BeginForm("Spid", "Home", FormMethod.Post, new { id = "_loginForm", name = "_loginForm" }))
+        {
+            <!-- Bottone SPID con dropdown degli IdP -->
+            <div class="spid-wrapper" id="spidWrapper">
+                <button class="spid-btn" type="button" onclick="Login()">
+                    <span>Entra con SPID</span>
+                    <span>▾</span>
+                </button>
+            </div>
+
+            <input type="hidden" name="op" id="op" />
+        }
+    </div>
+
+     
+    <script>
+    function Login() {
+        document.forms[0].op.value = "1";
+        document.forms[0].submit();
+    }
+    </script>
+
+</body>
+</html>
