@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+ 
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Se vuoi presentare una denuncia accedi:</p>
+
+    
+
+    <div class="login-box">
+        <h1>Accedi al servizio</h1>
+          
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        { 
+            <!-- Bottone SPID con dropdown degli IdP -->
+            <div class="spid-wrapper" id="spidWrapper">
+                <button class="spid-btn" type="button" onclick="Login()">
+                    <span>Entra con SPID</span>
+                    <span>▾</span>
+                </button>
+            </div>
+
+            <!-- Simula ritorno dati da spid/cie -->
+            <input type="hidden" id="nome" name="nome" value="Mirco" />
+            <input type="hidden" id="cognome" name="cognome" value="Merelli" />
+            <input type="hidden" id="codicefiscale" name="codicefiscale" value="MRLMRC80C17H501T" />
+            <input type="hidden" id="dataNascita" name="dataNascita" value="17/03/1980" />
+      }
+    </div>
+     
+    <script>
+        function Login() {
+            document.forms[0].submit();
+        }
+    </script> 
+
+</div>

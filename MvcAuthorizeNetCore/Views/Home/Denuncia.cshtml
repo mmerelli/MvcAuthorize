@@ -1,0 +1,20 @@
+﻿@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Denuncia";
+}
+<h1>@ViewData["Title"]</h1>
+
+<p>Qui presenti la denuncia con questi dati:</p>
+
+<h5>CODICE FISCALE</h5> 
+<p style="margin-left: 50px;">@User.FindFirst("https://eid.gov.it")?.Value</p>
+
+<h6>NOME</h6> 
+<p style="margin-left: 50px;">@User.FindFirst(ClaimTypes.Name)?.Value</></p>
+
+<h6>COGNOME</h6>
+<p style="margin-left: 50px;">@User.FindFirst(ClaimTypes.Surname)?.Value</p>
+
+<h6>DATA DI NASCITA:</h6>
+<p style="margin-left: 50px;">@User.FindFirst(ClaimTypes.DateOfBirth)?.Value</p>
